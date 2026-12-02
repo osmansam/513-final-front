@@ -33,13 +33,7 @@ both example settings are in `.env.example`.
 | `npm.cmd run dev` | Start the development server on `127.0.0.1:5173`. |
 | `npm.cmd run build` | Type-check with TypeScript and create production assets in `dist`. |
 | `npm.cmd run preview` | Preview the production build on `127.0.0.1:4173`. |
-| `npm.cmd test` | Run frontend unit tests once. |
-| `npm.cmd run test:watch` | Run tests in watch mode. |
-| `npm.cmd run test:integration` | Run HTTP integration tests against the Java backend and Vite. |
 | `npx.cmd tsc --version` | Print the project's locally installed TypeScript version. |
-
-Integration tests require a packaged backend JAR. From `513-final-back`, first
-run `mvn package`.
 
 ## How to play and chart legend
 
@@ -79,7 +73,7 @@ Declared in `package.json`:
 | `react` | 19.3.1 | UI components and application state. |
 | `react-dom` | 19.3.1 | Mounts React into the browser DOM. |
 
-**Development, build, and test**
+**Development and build**
 
 | Package | Version | Purpose |
 | --- | --- | --- |
@@ -88,10 +82,6 @@ Declared in `package.json`:
 | `@vitejs/plugin-react` | 6.3.0 | React support for Vite. |
 | `tailwindcss` | 4.3.5 | Utility CSS framework. |
 | `@tailwindcss/vite` | 4.3.5 | Tailwind integration for Vite. |
-| `vitest` | 5.1.0 | Unit and integration test runner. |
-| `jsdom` | 29.1.1 | DOM environment for component tests. |
-| `@testing-library/react` | 16.3.3 | React rendering and interaction test helpers. |
-| `@testing-library/jest-dom` | 7.0.1 | DOM assertions. |
 | `@types/react` | 19.3.0 | React TypeScript declarations. |
 | `@types/react-dom` | 19.3.0 | React DOM TypeScript declarations. |
 | `@types/node` | 26.6.6 | Node.js TypeScript declarations. |
@@ -138,24 +128,7 @@ Application code is under `src/`.
 | `coordinates.ts` | Formats coordinates as lettered columns and numbered rows. |
 | `seed.ts` | Validates an optional integer game seed. |
 
-### Unit tests and fixtures
-
-| File | Coverage |
-| --- | --- |
-| `src/test/setup.ts` | Shared test environment setup. |
-| `src/test/chartFixture.ts` | Reusable game-view fixture for tests. |
-| `src/App.test.tsx` | Welcome page, chart opening, and app-level request errors. |
-| `src/Voyage.test.tsx` | Win/loss results, reset, leaving a voyage, and game lifecycle. |
-| `src/Movement.test.tsx` | Keyboard/button movement, backend results, and synchronization. |
-| `src/api/client.test.ts` | API URL/method/body handling, errors, and cancellation. |
-| `src/game/seed.test.ts` | Valid and invalid seed input. |
-| `src/components/ChartViewport.test.tsx` | Chart scrolling and reduced-motion handling. |
-| `src/components/Dialog.test.tsx` | Dialog opening, closing, and focus behavior. |
-| `src/components/GameChart.test.tsx` | Chart details, status, and control rendering. |
-| `src/components/MovementControls.test.tsx` | Keyboard shortcuts and direction controls. |
-| `src/components/OceanMap.test.tsx` | Symbols, coordinates, overlapping markers, and patrol overlays. |
-
-### Configuration and HTTP integration tests
+### Configuration
 
 | File | Responsibility |
 | --- | --- |
@@ -163,9 +136,11 @@ Application code is under `src/`.
 | `package.json` | Dependency declarations and npm scripts. |
 | `package-lock.json` | Exact dependency tree for reproducible installs. |
 | `tsconfig.json` | Strict TypeScript compiler settings. |
-| `vite.config.ts` | Vite plugins, API proxy, and unit-test configuration. |
-| `vitest.integration.config.ts` | Integration-test runner configuration. |
+| `vite.config.ts` | Vite plugins and API proxy configuration. |
 | `.env.example` | Example API base URL and proxy target. |
 | `.gitignore` | Excludes dependencies, build output, coverage, and local env files. |
-| `integration/servers.ts` | Starts/stops local backend and frontend servers for tests. |
-| `integration/voyage.test.tsx` | Tests complete voyages and backend behavior over real HTTP. |
+
+## Testing
+
+The required JUnit tests for `Ship` and `GameSession` are in the backend project.
+This frontend contains no automated test suite.

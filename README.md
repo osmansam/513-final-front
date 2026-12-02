@@ -12,8 +12,8 @@ From this directory, install dependencies and start Vite:
 
 ```powershell
 $env:Path = "C:\Program Files\nodejs;$env:Path"
-npm.cmd ci
-npm.cmd run dev
+npm ci
+npm run dev
 ```
 
 If Node.js is installed in another directory, substitute that directory in the
@@ -27,13 +27,13 @@ both example settings are in `.env.example`.
 
 ## Commands
 
-| Command | Purpose |
-| --- | --- |
-| `npm.cmd ci` | Install the exact dependencies from `package-lock.json`. |
-| `npm.cmd run dev` | Start the development server on `127.0.0.1:5173`. |
-| `npm.cmd run build` | Type-check with TypeScript and create production assets in `dist`. |
-| `npm.cmd run preview` | Preview the production build on `127.0.0.1:4173`. |
-| `npx.cmd tsc --version` | Print the project's locally installed TypeScript version. |
+| Command                 | Purpose                                                            |
+| ----------------------- | ------------------------------------------------------------------ |
+| `npm.cmd ci`            | Install the exact dependencies from `package-lock.json`.           |
+| `npm.cmd run dev`       | Start the development server on `127.0.0.1:5173`.                  |
+| `npm.cmd run build`     | Type-check with TypeScript and create production assets in `dist`. |
+| `npm.cmd run preview`   | Preview the production build on `127.0.0.1:4173`.                  |
+| `npx.cmd tsc --version` | Print the project's locally installed TypeScript version.          |
 
 ## How to play and chart legend
 
@@ -46,17 +46,17 @@ The default chart is 20 columns by 20 rows. Columns use letters from west to
 east, and rows use numbers from north to south; for example, `A1` is the
 top-left cell. The chart can be scrolled, and follows the player's column.
 
-| Symbol | Appearance | Meaning |
-| --- | --- | --- |
-| Your ship | Blue ship on a blue cell, labeled **YOU** | The player-controlled Columbus ship. |
-| Treasure | Amber chest | Reach this cell safely to win. |
-| Island | Green island on land | Blocks movement. |
-| Hunter pirate | Red pirate ship labeled **H** | Pursues the player by a shortest navigable route. |
-| Interceptor pirate | Orange pirate ship labeled **I** | Predicts the player's recent direction and heads toward a point ahead. |
-| Standard pirate (if present) | Red pirate ship without a letter | Standard pirate symbol; generated games use the hunter and interceptor types. |
-| Sea monster | Purple creature with tentacles | Moves within its patrol rectangle and can catch the player. |
-| Patrol area | Dashed, translucent purple rectangle | Inclusive monster movement bounds. Toggle these with **Show monster patrol areas**. |
-| Ocean | Pale blue grid | Water cells that ships can navigate unless blocked by the map edge. |
+| Symbol                       | Appearance                                | Meaning                                                                             |
+| ---------------------------- | ----------------------------------------- | ----------------------------------------------------------------------------------- |
+| Your ship                    | Blue ship on a blue cell, labeled **YOU** | The player-controlled Columbus ship.                                                |
+| Treasure                     | Amber chest                               | Reach this cell safely to win.                                                      |
+| Island                       | Green island on land                      | Blocks movement.                                                                    |
+| Hunter pirate                | Red pirate ship labeled **H**             | Pursues the player by a shortest navigable route.                                   |
+| Interceptor pirate           | Orange pirate ship labeled **I**          | Predicts the player's recent direction and heads toward a point ahead.              |
+| Standard pirate (if present) | Red pirate ship without a letter          | Standard pirate symbol; generated games use the hunter and interceptor types.       |
+| Sea monster                  | Purple creature with tentacles            | Moves within its patrol rectangle and can catch the player.                         |
+| Patrol area                  | Dashed, translucent purple rectangle      | Inclusive monster movement bounds. Toggle these with **Show monster patrol areas**. |
+| Ocean                        | Pale blue grid                            | Water cells that ships can navigate unless blocked by the map edge.                 |
 
 The legend is repeated below the chart. The voyage details also show entity
 positions, island coordinates, and monster patrol bounds. Symbols have visible
@@ -68,23 +68,23 @@ Declared in `package.json`:
 
 **Runtime**
 
-| Package | Version | Purpose |
-| --- | --- | --- |
-| `react` | 19.3.1 | UI components and application state. |
-| `react-dom` | 19.3.1 | Mounts React into the browser DOM. |
+| Package     | Version | Purpose                              |
+| ----------- | ------- | ------------------------------------ |
+| `react`     | 19.3.1  | UI components and application state. |
+| `react-dom` | 19.3.1  | Mounts React into the browser DOM.   |
 
 **Development and build**
 
-| Package | Version | Purpose |
-| --- | --- | --- |
-| `typescript` | 7.0.2 | Static type checking. |
-| `vite` | 8.3.8 | Development server and production bundler. |
-| `@vitejs/plugin-react` | 6.3.0 | React support for Vite. |
-| `tailwindcss` | 4.3.5 | Utility CSS framework. |
-| `@tailwindcss/vite` | 4.3.5 | Tailwind integration for Vite. |
-| `@types/react` | 19.3.0 | React TypeScript declarations. |
-| `@types/react-dom` | 19.3.0 | React DOM TypeScript declarations. |
-| `@types/node` | 26.6.6 | Node.js TypeScript declarations. |
+| Package                | Version | Purpose                                    |
+| ---------------------- | ------- | ------------------------------------------ |
+| `typescript`           | 7.0.2   | Static type checking.                      |
+| `vite`                 | 8.3.8   | Development server and production bundler. |
+| `@vitejs/plugin-react` | 6.3.0   | React support for Vite.                    |
+| `tailwindcss`          | 4.3.5   | Utility CSS framework.                     |
+| `@tailwindcss/vite`    | 4.3.5   | Tailwind integration for Vite.             |
+| `@types/react`         | 19.3.0  | React TypeScript declarations.             |
+| `@types/react-dom`     | 19.3.0  | React DOM TypeScript declarations.         |
+| `@types/node`          | 26.6.6  | Node.js TypeScript declarations.           |
 
 ## Frontend source guide
 
@@ -92,53 +92,53 @@ Application code is under `src/`.
 
 ### Application, API, and styling
 
-| File | Responsibility |
-| --- | --- |
-| `src/main.tsx` | React entry point; mounts `App` and loads global CSS. |
-| `src/App.tsx` | Chooses the welcome/chart screen and manages dialogs and game actions. |
-| `src/index.css` | Tailwind import and global base, button, focus, and reduced-motion styles. |
+| File                | Responsibility                                                                                       |
+| ------------------- | ---------------------------------------------------------------------------------------------------- |
+| `src/main.tsx`      | React entry point; mounts `App` and loads global CSS.                                                |
+| `src/App.tsx`       | Chooses the welcome/chart screen and manages dialogs and game actions.                               |
+| `src/index.css`     | Tailwind import and global base, button, focus, and reduced-motion styles.                           |
 | `src/api/client.ts` | HTTP methods for health, create, retrieve, move, reset, and delete; handles timeouts and API errors. |
-| `src/api/types.ts` | TypeScript API types for positions, snapshots, entities, actions, and states. |
+| `src/api/types.ts`  | TypeScript API types for positions, snapshots, entities, actions, and states.                        |
 
 ### Components (`src/components/`)
 
-| File | Responsibility |
-| --- | --- |
-| `WelcomeScreen.tsx` | Connection status, seed form, start/reconnect actions, and instructions. |
-| `GameChart.tsx` | Chart page, legend, status, enemy positions, patrol details, and movement controls. |
-| `OceanMap.tsx` | Accessible SVG ocean grid, coordinates, island/entity markers, and patrol overlays. |
-| `MapSymbol.tsx` | Entity artwork, text labels, colors, and pirate-symbol mapping. |
-| `MovementControls.tsx` | Arrow/WASD movement, direction buttons, feedback, and chart refresh. |
-| `Dialog.tsx` | Accessible modal for confirmations and game results. |
+| File                   | Responsibility                                                                      |
+| ---------------------- | ----------------------------------------------------------------------------------- |
+| `WelcomeScreen.tsx`    | Connection status, seed form, start/reconnect actions, and instructions.            |
+| `GameChart.tsx`        | Chart page, legend, status, enemy positions, patrol details, and movement controls. |
+| `OceanMap.tsx`         | Accessible SVG ocean grid, coordinates, island/entity markers, and patrol overlays. |
+| `MapSymbol.tsx`        | Entity artwork, text labels, colors, and pirate-symbol mapping.                     |
+| `MovementControls.tsx` | Arrow/WASD movement, direction buttons, feedback, and chart refresh.                |
+| `Dialog.tsx`           | Accessible modal for confirmations and game results.                                |
 
 ### Hooks (`src/hooks/`)
 
-| File | Responsibility |
-| --- | --- |
-| `useGameChart.ts` | Creates and updates the game, synchronizes interrupted requests, and cleans up sessions. |
-| `useServerConnection.ts` | Checks backend health and handles reconnect attempts. |
-| `useMovementKeys.ts` | Maps arrow keys and WASD to moves while avoiding inputs inside forms/dialogs. |
-| `useChartViewport.ts` | Scrolls the chart to keep the player's column visible. |
+| File                     | Responsibility                                                                           |
+| ------------------------ | ---------------------------------------------------------------------------------------- |
+| `useGameChart.ts`        | Creates and updates the game, synchronizes interrupted requests, and cleans up sessions. |
+| `useServerConnection.ts` | Checks backend health and handles reconnect attempts.                                    |
+| `useMovementKeys.ts`     | Maps arrow keys and WASD to moves while avoiding inputs inside forms/dialogs.            |
+| `useChartViewport.ts`    | Scrolls the chart to keep the player's column visible.                                   |
 
 ### Helpers (`src/game/`)
 
-| File | Responsibility |
-| --- | --- |
-| `chartGeometry.ts` | SVG cell and chart margin dimensions. |
-| `coordinates.ts` | Formats coordinates as lettered columns and numbered rows. |
-| `seed.ts` | Validates an optional integer game seed. |
+| File               | Responsibility                                             |
+| ------------------ | ---------------------------------------------------------- |
+| `chartGeometry.ts` | SVG cell and chart margin dimensions.                      |
+| `coordinates.ts`   | Formats coordinates as lettered columns and numbered rows. |
+| `seed.ts`          | Validates an optional integer game seed.                   |
 
 ### Configuration
 
-| File | Responsibility |
-| --- | --- |
-| `index.html` | Browser document shell and React entry script. |
-| `package.json` | Dependency declarations and npm scripts. |
-| `package-lock.json` | Exact dependency tree for reproducible installs. |
-| `tsconfig.json` | Strict TypeScript compiler settings. |
-| `vite.config.ts` | Vite plugins and API proxy configuration. |
-| `.env.example` | Example API base URL and proxy target. |
-| `.gitignore` | Excludes dependencies, build output, coverage, and local env files. |
+| File                | Responsibility                                                      |
+| ------------------- | ------------------------------------------------------------------- |
+| `index.html`        | Browser document shell and React entry script.                      |
+| `package.json`      | Dependency declarations and npm scripts.                            |
+| `package-lock.json` | Exact dependency tree for reproducible installs.                    |
+| `tsconfig.json`     | Strict TypeScript compiler settings.                                |
+| `vite.config.ts`    | Vite plugins and API proxy configuration.                           |
+| `.env.example`      | Example API base URL and proxy target.                              |
+| `.gitignore`        | Excludes dependencies, build output, coverage, and local env files. |
 
 ## Testing
 

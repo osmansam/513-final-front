@@ -28,7 +28,7 @@ export function GameChart({ snapshot, movement, paused = false, actions }: { sna
         <button type="button" disabled={actions.busy} onClick={actions.onReset}>Reset voyage</button>
         <button type="button" disabled={actions.busy} onClick={actions.onNew}>New voyage</button>
       </div>}
-      <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_240px]">
+      <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,calc(100dvh-16rem))_240px] lg:justify-center">
         <div className="min-w-0">
           <div className="mb-3 flex flex-wrap items-center justify-between gap-3 px-1">
             <p className="text-xs text-gray-800">North ↑</p>
@@ -38,9 +38,8 @@ export function GameChart({ snapshot, movement, paused = false, actions }: { sna
             </label>
           </div>
           <div ref={viewport} tabIndex={0} role="region" aria-label="Scrollable ocean chart" className="overflow-auto rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700">
-            <div className="min-w-[688px]"><OceanMap snapshot={snapshot} showPatrolAreas={showPatrolAreas} /></div>
+            <OceanMap snapshot={snapshot} showPatrolAreas={showPatrolAreas} />
           </div>
-          <p className="mt-3 text-xs leading-6 text-gray-800 sm:hidden">Scroll across the chart to explore the whole ocean.</p>
           <ul aria-label="Map legend" className="mt-4 grid grid-cols-2 gap-x-3 gap-y-2 border-t border-gray-300 pt-4 sm:grid-cols-3">
             {legend.map(kind => <li key={kind} className="flex items-center gap-2 text-xs text-gray-800"><MapSymbol kind={kind} className="size-7 shrink-0" /><span>{symbolLabels[kind]}</span></li>)}
           </ul>

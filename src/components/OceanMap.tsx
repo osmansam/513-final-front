@@ -28,7 +28,7 @@ export function OceanMap({ snapshot, showPatrolAreas = true }: { snapshot: GameS
   }
 
   return (
-    <svg viewBox={`0 0 ${width + MARGIN * 2} ${height + MARGIN * 2}`} className="block h-auto w-full"
+    <svg viewBox={`0 0 ${width + MARGIN * 2} ${height + MARGIN * 2}`} className="block h-auto max-h-[calc(100dvh-16rem)] w-full"
       role="img" aria-label={`Ocean chart, ${snapshot.width} columns by ${snapshot.height} rows`} aria-describedby={descriptionId}>
       <desc id={descriptionId}>Your ship is at {formatCoordinate(snapshot.player)}. Treasure is at {formatCoordinate(snapshot.treasure)}.
         {' '}{snapshot.islands.length} islands, {snapshot.pirates.length} pirates, and {snapshot.monsters.length} sea monsters.

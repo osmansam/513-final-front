@@ -41,9 +41,13 @@ export function MapSymbol({ kind, className = '', ...props }: SVGProps<SVGSVGEle
       </> : <>
         <path d="M4 23H28L23 29H9Z" fill="currentColor" />
         <path d="M16 4V23" stroke="currentColor" strokeWidth="1.6" />
-        <path d="M14 7L6 20H14ZM18 10L26 20H18Z" fill="currentColor" opacity="0.7" />
-        <path d="M17 3H26L23 6L26 9H17Z" fill="currentColor" />
-        {(kind === 'hunter' || kind === 'interceptor') && <text x="25" y="15" fill="currentColor" fontFamily="sans-serif" fontSize="7" fontWeight="700" textAnchor="middle">{kind === 'hunter' ? 'H' : 'I'}</text>}
+        {kind === 'hunter'
+          ? <path d="M5 8H14V20H5L7 14ZM18 12H26L24 16L26 20H18Z" fill="currentColor" />
+          : <path d="M14 5L4 21H14ZM18 9L28 21H18Z" fill="currentColor" />}
+        {kind === 'hunter' || kind === 'interceptor' ? <>
+          <circle cx="25" cy="7" r="6" fill="currentColor" stroke="white" strokeWidth="1" />
+          <text x="25" y="10" fill="white" fontFamily="Arial, sans-serif" fontSize="8" fontWeight="bold" textAnchor="middle">{kind === 'hunter' ? 'H' : 'I'}</text>
+        </> : <path d="M17 3H26L23 6L26 9H17Z" fill="currentColor" />}
       </>}
     </svg>
   )

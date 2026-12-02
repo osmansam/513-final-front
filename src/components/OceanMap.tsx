@@ -36,7 +36,7 @@ export function OceanMap({ snapshot, showPatrolAreas = true }: { snapshot: GameS
       <defs><pattern id={gridId} x={MARGIN} y={MARGIN} width={CELL} height={CELL} patternUnits="userSpaceOnUse">
         <path d={`M ${CELL} 0 H 0 V ${CELL}`} fill="none" stroke="#64748b" strokeOpacity="0.5" strokeWidth="0.7" />
       </pattern></defs>
-      <rect x={MARGIN} y={MARGIN} width={width} height={height} rx="2" fill="#e6f3fa" />
+      <rect x={MARGIN} y={MARGIN} width={width} height={height} rx="2" fill="#8ed1ec" />
       <rect x={MARGIN} y={MARGIN} width={width} height={height} fill={`url(#${gridId})`} stroke="#64748b" strokeOpacity="0.6" />
       <g fill="#222222" fillOpacity="0.65" fontFamily="sans-serif" fontSize="10" textAnchor="middle" aria-hidden="true">
         {Array.from({ length: snapshot.width }, (_, column) => <text key={`column-${column}`} x={MARGIN + (column + 0.5) * CELL} y="14">{columnLabel(column)}</text>)}

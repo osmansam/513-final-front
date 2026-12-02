@@ -1,7 +1,7 @@
 export type Direction = 'NORTH' | 'EAST' | 'SOUTH' | 'WEST'
 export type GameState = 'PLAYING' | 'WON' | 'LOST'
-export type PirateType = 'STANDARD' | 'HUNTER' | 'INTERCEPTOR'
-export type ActionStatus = 'APPLIED' | 'BLOCKED' | 'GAME_OVER'
+export type PirateType = 'STANDARD' | 'HUNTER' | 'INTERCEPTOR' | 'GREEDY'
+export type ActionStatus = 'APPLIED' | 'BLOCKED' | 'GAME_OVER' | 'UNDONE' | 'NO_HISTORY'
 
 export interface Position { readonly x: number; readonly y: number }
 export interface RoamingArea {
@@ -20,6 +20,12 @@ export interface MonsterSnapshot {
   readonly position: Position
   readonly roamingArea: RoamingArea
 }
+export interface MoveHistory {
+  readonly turn: number
+  readonly direction: Direction
+  readonly from: Position
+  readonly to: Position
+}
 export interface GameSnapshot {
   readonly width: number
   readonly height: number
@@ -30,6 +36,7 @@ export interface GameSnapshot {
   readonly monsters: readonly MonsterSnapshot[]
   readonly state: GameState
   readonly turnCount: number
+  readonly history: readonly MoveHistory[]
 }
 export interface GameView { readonly id: string; readonly snapshot: GameSnapshot }
 export interface ActionResult { readonly status: ActionStatus; readonly snapshot: GameSnapshot }

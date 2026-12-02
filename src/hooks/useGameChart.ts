@@ -151,6 +151,40 @@ export function useGameChart() {
     }
   }, [replaceGame, synchronize])
 
+  const undoMove = useCallback(async () => {
+    const active = current.current
+    if (!active || pending.current || uncertain.current || !active.snapshot.history?.length) return false
+    const controller = new AbortController()
+    pending.current = controller
+    setActing(true)
+    setMoveError(null)
+    try {
+      const result = await gameApi.undoMove(active.id, controller.signal)
+      if (controller.signal.aborted) return false
+      replaceGame({ id: active.id, snapshot: result.snapshot })
+      setFeedback(result.status === 'UNDONE'
+        ? `Move undone. Back at ${formatCoordinate(result.snapshot.player)}, turn ${result.snapshot.turnCount}.`
+        : 'No recent moves to undo.')
+      return result.status === 'UNDONE'
+    } catch {
+      if (controller.signal.aborted) return false
+      uncertain.current = true
+      setNeedsSync(true)
+      const result = await synchronize(active.id, controller.signal)
+      if (result === 'updated') {
+        setMoveError('The undo response was interrupted. The chart was refreshed; check your position before continuing.')
+        setFeedback('Chart refreshed.')
+      } else if (result === 'failed') {
+        setMoveError('Undo could not be confirmed. Refresh the chart before continuing.')
+        setFeedback('Chart out of date.')
+      }
+      return false
+    } finally {
+      if (pending.current === controller) pending.current = null
+      if (!controller.signal.aborted) setActing(false)
+    }
+  }, [replaceGame, synchronize])
+
   const leaveVoyage = useCallback(() => {
     if (pending.current) return
     const active = current.current
@@ -171,5 +205,5 @@ export function useGameChart() {
     if (active) void gameApi.deleteGame(active.id).catch(() => {})
   }, [])
 
-  return { game, loading, error, openChart, move, acting, moveError, feedback, needsSync, refreshChart, resetVoyage, leaveVoyage }
+  return { game, loading, error, openChart, move, acting, moveError, feedback, needsSync, refreshChart, resetVoyage, undoMove, leaveVoyage }
 }

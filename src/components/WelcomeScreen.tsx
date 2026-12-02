@@ -54,6 +54,7 @@ export function WelcomeScreen({ connection, onOpenChart, opening, chartError }: 
         <li>Move with the arrow keys, WASD, or the buttons.</li>
         <li>Go around islands and reach the treasure to win.</li>
         <li>Enemies move after you. If they catch your ship, you lose.</li>
+        <li>Undo reverses one complete turn at a time, up to your last three successful moves.</li>
       </ol>
     </section>
   </>

@@ -8,12 +8,13 @@ import { OceanMap } from './OceanMap'
 import { MovementControls } from './MovementControls'
 import type { MovementProps } from './MovementControls'
 
-const legend: MapSymbolKind[] = ['player', 'treasure', 'island', 'hunter', 'interceptor', 'monster']
+const legend: MapSymbolKind[] = ['player', 'treasure', 'island', 'hunter', 'interceptor', 'greedy', 'monster']
 const stateLabels = { PLAYING: 'Exploring', WON: 'Treasure found', LOST: 'Voyage ended' }
 
-export function GameChart({ snapshot, movement, paused = false, actions }: { snapshot: GameSnapshot; movement?: MovementProps; paused?: boolean; actions?: { busy: boolean; onReset: () => void; onNew: () => void } }) {
+export function GameChart({ snapshot, movement, paused = false, actions }: { snapshot: GameSnapshot; movement?: MovementProps; paused?: boolean; actions?: { busy: boolean; onReset: () => void; onNew: () => void; onUndo: () => void } }) {
   const viewport = useChartViewport(snapshot.player.x, snapshot.width)
   const [showPatrolAreas, setShowPatrolAreas] = useState(true)
+  const history = snapshot.history ?? []
   const enemies = [
     ...snapshot.pirates.map(pirate => ({ id: pirate.id, kind: pirateSymbol(pirate.type), position: pirate.position })),
     ...snapshot.monsters.map(monster => ({ id: monster.id, kind: 'monster' as const, position: monster.position })),
@@ -27,6 +28,7 @@ export function GameChart({ snapshot, movement, paused = false, actions }: { sna
       {actions && <div className="mb-5 flex flex-wrap gap-3">
         <button type="button" disabled={actions.busy} onClick={actions.onReset}>Reset voyage</button>
         <button type="button" disabled={actions.busy} onClick={actions.onNew}>New voyage</button>
+        <button type="button" disabled={actions.busy || paused || movement?.needsSync || history.length === 0} onClick={actions.onUndo}>Undo last move</button>
       </div>}
       <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,calc(100dvh-16rem))_240px] lg:justify-center">
         <div className="min-w-0">
@@ -79,6 +81,15 @@ export function GameChart({ snapshot, movement, paused = false, actions }: { sna
               </li>)}
             </ul>
             {enemies.length === 0 && <p className="mt-4 text-sm text-gray-800">No enemies in sight.</p>}
+          </section>
+          <section aria-labelledby="history-title" aria-live="polite">
+            <h2 id="history-title" className="font-bold">Last three moves</h2>
+            {history.length === 0 ? <p className="mt-2 text-xs text-gray-800">No recent moves to undo.</p> : <ol className="mt-2 space-y-2 text-xs" aria-label="Recent moves">
+              {history.map(move => <li key={move.turn}>
+                <span className="font-semibold">Turn {move.turn}: {move.direction.toLowerCase()}</span>
+                <span className="ml-2">{formatCoordinate(move.from)} to {formatCoordinate(move.to)}</span>
+              </li>)}
+            </ol>}
           </section>
         </aside>
       </div>

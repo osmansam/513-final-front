@@ -65,6 +65,7 @@ export function createApiClient(baseUrl = '', fetcher: typeof fetch = (input, in
     moveGame: (id: string, direction: Direction, signal?: AbortSignal) =>
       request<ActionResult>(`${gamePath(id)}/moves`, 'POST', { direction }, signal),
     resetGame: (id: string, signal?: AbortSignal) => request<GameView>(`${gamePath(id)}/reset`, 'POST', {}, signal),
+    undoMove: (id: string, signal?: AbortSignal) => request<ActionResult>(`${gamePath(id)}/undo`, 'POST', {}, signal),
     deleteGame: (id: string, signal?: AbortSignal) => request<void>(gamePath(id), 'DELETE', undefined, signal),
   }
 }

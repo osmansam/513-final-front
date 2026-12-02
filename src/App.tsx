@@ -17,11 +17,16 @@ export default function App() {
   }, [gameId])
   const [confirmation, setConfirmation] = useState<'reset' | 'new' | null>(null)
   const [dismissedResult, setDismissedResult] = useState<string | null>(null)
+  useEffect(() => {
+    // A refreshed snapshot can confirm undo even when the original response was lost.
+    if (chart.game?.snapshot.state === 'PLAYING') setDismissedResult(null)
+  }, [chart.game?.snapshot.state])
   const resultKey = chart.game ? `${chart.game.id}:${chart.game.snapshot.state}:${chart.game.snapshot.turnCount}` : null
   const resultOpen = Boolean(chart.game && chart.game.snapshot.state !== 'PLAYING' && dismissedResult !== resultKey && !confirmation)
   const modalOpen = Boolean(chart.game && confirmation) || resultOpen
   const reset = async () => { await chart.resetVoyage(); setConfirmation(null); setDismissedResult(null) }
   const leave = () => { chart.leaveVoyage(); setConfirmation(null); setDismissedResult(null) }
+  const undo = async () => { if (await chart.undoMove()) setDismissedResult(null) }
   return (
     <>
     <div inert={modalOpen} className="min-h-screen text-gray-800">
@@ -39,7 +44,7 @@ export default function App() {
       </header>
       <main id="main-content" tabIndex={-1} className="mx-auto max-w-6xl px-4 py-6 sm:px-6">
         {chart.game ? <GameChart snapshot={chart.game.snapshot} paused={modalOpen}
-          actions={{ busy: chart.acting, onReset: () => setConfirmation('reset'), onNew: () => setConfirmation('new') }} movement={{
+          actions={{ busy: chart.acting, onReset: () => setConfirmation('reset'), onNew: () => setConfirmation('new'), onUndo: () => { void undo() } }} movement={{
           onMove: chart.move, onRefresh: chart.refreshChart, busy: chart.acting,
           needsSync: chart.needsSync, feedback: chart.feedback, error: chart.moveError,
         }} /> : <WelcomeScreen connection={connection}
@@ -66,6 +71,7 @@ export default function App() {
       onClose={() => { if (!chart.acting) setDismissedResult(resultKey) }}>
       {chart.moveError && <p role="alert" className="mt-4 text-sm text-red-700">{chart.moveError}</p>}
       <div className="mt-6 grid gap-3 sm:grid-cols-2">
+        <button type="button" disabled={chart.acting || chart.needsSync || !chart.game.snapshot.history?.length} className="sm:col-span-2" onClick={() => { void undo() }}>Undo last move</button>
         <button type="button" disabled={chart.acting} onClick={() => { void reset() }}>{chart.acting ? 'Preparing…' : 'Play again'}</button>
         <button type="button" disabled={chart.acting} onClick={leave}>New voyage</button>
         <button data-autofocus type="button" disabled={chart.acting} className="sm:col-span-2" onClick={() => setDismissedResult(resultKey)}>View chart</button>

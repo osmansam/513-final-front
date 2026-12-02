@@ -25,6 +25,19 @@ The Vite development server proxies `/api` requests to
 `VITE_API_BASE_URL` configures the API client's base URL for direct connections;
 both example settings are in `.env.example`.
 
+## Functional requirements
+
+- Render the authoritative map snapshot with three distinguishable pirate types: red hunter H, orange interceptor I, and dark greedy G, plus their legend and coordinates.
+- Show the latest three successful moves, newest first, with each move's turn, direction, starting cell, and destination.
+- Send Undo through `POST /api/games/{id}/undo`; redraw the entire restored snapshot. Enable Undo only when a retained move exists and no request or synchronization is pending.
+- Offer Undo after either result dialog so a player can return to the previous active turn. Each click reverses one retained move, up to three moves.
+- Keep history in sync with the server after movement and undo. Reset and a new voyage start with empty history.
+- Keep the full map visible within the available screen height. Provide movement buttons, arrow keys, WASD, reset, and new-voyage controls.
+
+## Non-functional requirements and constraints
+
+React and TypeScript display server data without calculating game rules. Pending actions block duplicate moves and undos. If an action response is interrupted, read the current snapshot before continuing; never retry the action automatically. The chart uses labels as well as colors, and dialogs retain keyboard focus. The frontend has no automated test suite.
+
 ## Commands
 
 | Command                 | Purpose                                                            |
@@ -44,7 +57,7 @@ advance a turn. Reach the treasure without colliding with an enemy.
 
 The default chart is 20 columns by 20 rows. Columns use letters from west to
 east, and rows use numbers from north to south; for example, `A1` is the
-top-left cell. The chart can be scrolled, and follows the player's column.
+top-left cell. The chart scales to the available screen height so all rows remain visible.
 
 | Symbol                       | Appearance                                | Meaning                                                                             |
 | ---------------------------- | ----------------------------------------- | ----------------------------------------------------------------------------------- |
@@ -53,10 +66,13 @@ top-left cell. The chart can be scrolled, and follows the player's column.
 | Island                       | Green island on land                      | Blocks movement.                                                                    |
 | Hunter pirate                | Red pirate ship labeled **H**             | Pursues the player by a shortest navigable route.                                   |
 | Interceptor pirate           | Orange pirate ship labeled **I**          | Predicts the player's recent direction and heads toward a point ahead.              |
-| Standard pirate (if present) | Red pirate ship without a letter          | Standard pirate symbol; generated games use the hunter and interceptor types.       |
+| Greedy pirate | Dark ship labeled **G** | Chases along the larger distance axis and tries the other axis if blocked. |
+| Standard pirate (if present) | Red pirate ship without a letter          | Standard pirate symbol; generated games use hunter, interceptor, and greedy types.       |
 | Sea monster                  | Purple creature with tentacles            | Moves within its patrol rectangle and can catch the player.                         |
 | Patrol area                  | Dashed, translucent purple rectangle      | Inclusive monster movement bounds. Toggle these with **Show monster patrol areas**. |
 | Ocean                        | Pale blue grid                            | Water cells that ships can navigate unless blocked by the map edge.                 |
+
+Undo reverses the most recent successful turn, including enemy positions and game status. Up to three saved turns can be undone one by one; blocked moves do not enter history. The last-three-moves panel uses the history returned by the backend. Reset clears it.
 
 The legend is repeated below the chart. The voyage details also show entity
 positions, island coordinates, and monster patrol bounds. Symbols have visible
@@ -97,15 +113,15 @@ Application code is under `src/`.
 | `src/main.tsx`      | React entry point; mounts `App` and loads global CSS.                                                |
 | `src/App.tsx`       | Chooses the welcome/chart screen and manages dialogs and game actions.                               |
 | `src/index.css`     | Tailwind import and global base, button, focus, and reduced-motion styles.                           |
-| `src/api/client.ts` | HTTP methods for health, create, retrieve, move, reset, and delete; handles timeouts and API errors. |
-| `src/api/types.ts`  | TypeScript API types for positions, snapshots, entities, actions, and states.                        |
+| `src/api/client.ts` | HTTP methods for health, create, retrieve, move, undo, reset, and delete; handles timeouts and API errors. |
+| `src/api/types.ts`  | TypeScript API types for positions, snapshots, entities, move history, actions, and states.                        |
 
 ### Components (`src/components/`)
 
 | File                   | Responsibility                                                                      |
 | ---------------------- | ----------------------------------------------------------------------------------- |
 | `WelcomeScreen.tsx`    | Connection status, seed form, start/reconnect actions, and instructions.            |
-| `GameChart.tsx`        | Chart page, legend, status, enemy positions, patrol details, and movement controls. |
+| `GameChart.tsx`        | Chart page, legend, status, enemy positions, patrol details, three-move history, and Undo controls. |
 | `OceanMap.tsx`         | Accessible SVG ocean grid, coordinates, island/entity markers, and patrol overlays. |
 | `MapSymbol.tsx`        | Entity artwork, text labels, colors, and pirate-symbol mapping.                     |
 | `MovementControls.tsx` | Arrow/WASD movement, direction buttons, feedback, and chart refresh.                |

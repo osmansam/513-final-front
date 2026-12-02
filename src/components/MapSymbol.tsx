@@ -1,17 +1,17 @@
 import type { SVGProps } from 'react'
 import type { PirateType } from '../api/types'
 
-export type MapSymbolKind = 'player' | 'treasure' | 'island' | 'pirate' | 'hunter' | 'interceptor' | 'monster'
+export type MapSymbolKind = 'player' | 'treasure' | 'island' | 'pirate' | 'hunter' | 'interceptor' | 'greedy' | 'monster'
 export const symbolLabels: Record<MapSymbolKind, string> = {
   player: 'Your ship', treasure: 'Treasure', island: 'Island', pirate: 'Pirate ship',
-  hunter: 'Hunter pirate', interceptor: 'Interceptor pirate', monster: 'Sea monster',
+  hunter: 'Hunter pirate', interceptor: 'Interceptor pirate', greedy: 'Greedy pirate', monster: 'Sea monster',
 }
 const colors: Record<MapSymbolKind, string> = {
   player: 'text-blue-700', treasure: 'text-amber-700', island: 'text-green-700', pirate: 'text-red-700',
-  hunter: 'text-red-700', interceptor: 'text-orange-700', monster: 'text-purple-700',
+  hunter: 'text-red-700', interceptor: 'text-orange-700', greedy: 'text-slate-800', monster: 'text-purple-700',
 }
 export function pirateSymbol(type: PirateType): MapSymbolKind {
-  return type === 'HUNTER' ? 'hunter' : type === 'INTERCEPTOR' ? 'interceptor' : 'pirate'
+  return type === 'HUNTER' ? 'hunter' : type === 'INTERCEPTOR' ? 'interceptor' : type === 'GREEDY' ? 'greedy' : 'pirate'
 }
 
 export function MapSymbol({ kind, className = '', ...props }: SVGProps<SVGSVGElement> & { kind: MapSymbolKind }) {
@@ -44,9 +44,9 @@ export function MapSymbol({ kind, className = '', ...props }: SVGProps<SVGSVGEle
         {kind === 'hunter'
           ? <path d="M5 8H14V20H5L7 14ZM18 12H26L24 16L26 20H18Z" fill="currentColor" />
           : <path d="M14 5L4 21H14ZM18 9L28 21H18Z" fill="currentColor" />}
-        {kind === 'hunter' || kind === 'interceptor' ? <>
+        {kind === 'hunter' || kind === 'interceptor' || kind === 'greedy' ? <>
           <circle cx="25" cy="7" r="6" fill="currentColor" stroke="white" strokeWidth="1" />
-          <text x="25" y="10" fill="white" fontFamily="Arial, sans-serif" fontSize="8" fontWeight="bold" textAnchor="middle">{kind === 'hunter' ? 'H' : 'I'}</text>
+          <text x="25" y="10" fill="white" fontFamily="Arial, sans-serif" fontSize="8" fontWeight="bold" textAnchor="middle">{kind === 'hunter' ? 'H' : kind === 'interceptor' ? 'I' : 'G'}</text>
         </> : <path d="M17 3H26L23 6L26 9H17Z" fill="currentColor" />}
       </>}
     </svg>
